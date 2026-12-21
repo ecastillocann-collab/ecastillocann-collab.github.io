@@ -182,7 +182,7 @@ function Architecture() {
     <div>
       <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">Architecture</p>
       <ol
-        className="mt-4 grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4 lg:gap-0"
+        className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7 lg:gap-y-5"
         aria-label="Ontario grid pipeline architecture flow"
       >
         {gridPipeline.map((p, i) => (
@@ -190,7 +190,7 @@ function Architecture() {
             <div
               className={
                 'flex-1 rounded-md border bg-card p-4 lg:h-full ' +
-                (i === last ? 'border-royal/40' : 'border-line lg:mr-6')
+                (i === last ? 'border-royal/40' : 'border-line')
               }
             >
               <span className="tnum font-mono text-[0.6875rem] text-muted">{p.step}</span>
@@ -203,10 +203,10 @@ function Architecture() {
                 ))}
               </ul>
             </div>
-            {i < last ? (
+            {i < last && (i + 1) % 3 !== 0 ? (
               <span
                 aria-hidden="true"
-                className="absolute right-0 top-1/2 hidden w-6 -translate-y-1/2 justify-center text-line-strong lg:flex"
+                className="absolute -right-7 top-1/2 hidden w-7 -translate-y-1/2 justify-center text-line-strong lg:flex"
               >
                 <ArrowRight width={14} height={14} />
               </span>

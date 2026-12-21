@@ -33,13 +33,13 @@ function Architecture() {
   return (
     <div>
       <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">Architecture</p>
-      <ol className="mt-4 grid gap-2 md:grid-cols-5 md:gap-0" aria-label="Northbank 311 architecture flow">
+      <ol className="mt-4 grid gap-2 md:grid-cols-5 md:gap-x-6 md:gap-y-4" aria-label="Northbank 311 architecture flow">
         {pipeline.map((p, i) => (
           <li key={p.step} className="relative flex md:block">
             <div
               className={
                 'flex-1 rounded-md border bg-card p-4 md:h-full ' +
-                (i === pipeline.length - 1 ? 'border-royal/40' : 'border-line md:mr-6')
+                (i === pipeline.length - 1 ? 'border-royal/40' : 'border-line')
               }
             >
               <span className="tnum font-mono text-[0.6875rem] text-muted">{p.step}</span>
@@ -49,7 +49,7 @@ function Architecture() {
             {i < pipeline.length - 1 ? (
               <span
                 aria-hidden="true"
-                className="absolute right-0 top-1/2 hidden w-6 -translate-y-1/2 justify-center text-line-strong md:flex"
+                className="absolute -right-6 top-1/2 hidden w-6 -translate-y-1/2 justify-center text-line-strong md:flex"
               >
                 <ArrowRight width={14} height={14} />
               </span>
