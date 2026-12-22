@@ -55,23 +55,15 @@ export const projects: Project[] = [
     caseStudyAnchor: 'case-study-northbank-311',
   },
   {
-    id: 'commerce-margin-warehouse',
+    id: 'saas-benchmark',
     number: '03',
-    title: 'Multi-Channel Commerce & Margin Warehouse',
-    subtitle: 'dbt + Kimball SCD2 + CI/CD + Power BI',
+    title: 'Public Software & SaaS Margin & Efficiency Benchmark',
+    subtitle: 'Live SEC EDGAR + FRED + BLS APIs · dbt Core Kimball + SCD2',
     summary:
-      'A Kimball-style warehouse modelled in dbt, with Type 2 slowly changing dimensions, tested CI/CD deployment and a Power BI margin layer across sales channels.',
-    stack: ['dbt', 'SQL', 'Kimball', 'SCD Type 2', 'CI/CD', 'Power BI'],
-    status: 'Queued',
-  },
-  {
-    id: 'saas-revenue-retention',
-    number: '04',
-    title: 'SaaS Revenue, Retention & Unit Economics',
-    subtitle: 'Power BI PBIP / TMDL Flagship',
-    summary:
-      'A source-controlled Power BI semantic model in PBIP and TMDL covering recurring revenue, cohort retention and unit economics, built for review like application code.',
-    stack: ['Power BI PBIP', 'TMDL', 'DAX', 'Dimensional Modeling'],
-    status: 'Queued',
+      'Live public APIs (SEC EDGAR XBRL, FRED 10Y Treasury, BLS software employment & CPI-U) into DuckDB and a dbt Core Kimball star schema with SCD2 snapshots: 49 US-GAAP software peers, 1,583 scored company-quarters, 58/58 dbt build and 19/19 pytest passing, $0/mo weekly GitHub Actions refresh. Across the ZIRP → Higher-for-Longer shift, median peer YoY growth fell 13.00 pp while GAAP operating margin expanded 8.89 pp.',
+    stack: ['Python', 'DuckDB', 'dbt Core', 'Kimball', 'SCD Type 2', 'Power BI PBIP/TMDL', 'GitHub Actions'],
+    status: 'Live',
+    repoUrl: 'https://github.com/ecastillocann-collab/saas-benchmark-dbt-portfolio',
+    caseStudyAnchor: 'case-study-saas-benchmark',
   },
 ]

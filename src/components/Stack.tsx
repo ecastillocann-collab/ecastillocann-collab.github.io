@@ -17,6 +17,8 @@ const capabilities: Capability[] = [
       { name: 'PBIP / TMDL', note: 'Projects under version control' },
       { name: 'DAX', note: 'Measures, time intelligence' },
       { name: 'Power Query', note: 'Shaping & fiscal calendars' },
+      { name: 'dbt Core', note: 'Kimball star schema, SCD2 snapshots' },
+      { name: 'dbt tests', note: 'Freshness & schema tests' },
       { name: 'Dimensional Modeling', note: 'Star schemas & fact grain' },
       { name: 'Forecasting', note: 'Intake & carry-forward' },
     ],

@@ -5,6 +5,7 @@ import { Hero } from './components/Hero'
 import { Impact } from './components/Impact'
 import { OntarioGrid } from './components/OntarioGrid'
 import { Projects } from './components/Projects'
+import { SaasBenchmark } from './components/SaasBenchmark'
 import { Stack } from './components/Stack'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <Hero />
         <OntarioGrid />
         <Flagship />
+        <SaasBenchmark />
         <Projects />
         <Impact />
         <Stack />

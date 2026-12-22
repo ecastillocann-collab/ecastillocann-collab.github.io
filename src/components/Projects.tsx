@@ -101,7 +101,7 @@ export function Projects() {
             Each project ships with its data model, pipeline, tests and report — then lands here.
           </p>
         </SectionHeading>
-        <ul className="mt-12 grid gap-5 md:grid-cols-2">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
             <li key={p.id}>
               <ProjectCard project={p} />
