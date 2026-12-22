@@ -19,8 +19,8 @@ export default function App() {
       <Header />
       <main id="main" tabIndex={-1} className="overflow-x-clip focus:outline-none">
         <Hero />
-        <Flagship />
         <OntarioGrid />
+        <Flagship />
         <Projects />
         <Impact />
         <Stack />

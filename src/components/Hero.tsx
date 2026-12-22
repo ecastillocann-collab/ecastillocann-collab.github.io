@@ -2,26 +2,26 @@ import { site } from '../data/site'
 import { ArrowRight, ArrowUpRight, GitHubIcon, MailIcon } from './Icons'
 
 const cardRows: Array<[string, string]> = [
-  ['source', '1,000,000 requests'],
-  ['period', 'Apr 2024 – Mar 2026'],
-  ['capacity', 'Fabric F2 · Canada East'],
-  ['run.mode', 'FULL → 83s'],
-  ['merge', 'revision-gated · idempotent'],
-  ['rejects', '36 → nb311_rejects'],
-  ['gold', '4,800 rows · releases A B C'],
+  ['source', '43,536 live hourly rows'],
+  ['period', '2022-01-01 → 2026-12-20'],
+  ['refresh', 'daily · GitHub Actions CI'],
+  ['compute', '$0/mo · serverless DuckDB'],
+  ['model', '3.56% MAPE · −50.8% On-Peak'],
+  ['dq.checks', '9/9 passing'],
+  ['backtest', '8,473 h · walk-forward 12 mo'],
 ]
 
-const stages = ['bronze', 'dq gate', 'silver', 'gold', 'pbip']
+const stages = ['ieso + open-meteo', 'bronze', 'silver', 'gold', 'pbip']
 
 function SystemCard() {
   return (
     <figure
       className="relative w-full overflow-hidden rounded-lg border border-line bg-card shadow-[0_1px_0_rgba(11,25,44,0.04),0_12px_32px_-16px_rgba(11,25,44,0.18)]"
-      aria-label="System card summarizing the Northbank 311 Fabric pipeline"
+      aria-label="System card summarizing the Ontario Grid load forecasting pipeline"
     >
-      <div className="flex items-center justify-between border-b border-line px-5 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
         <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">System card</span>
-        <span className="font-mono text-[0.6875rem] text-ink">northbank-311</span>
+        <span className="min-w-0 truncate font-mono text-[0.6875rem] text-ink">ontario-grid-forecast-pipeline</span>
       </div>
 
       <div className="px-5 pt-5">
@@ -30,8 +30,8 @@ function SystemCard() {
             <li key={s} className="flex items-center">
               <span
                 className={
-                  'rounded border px-1.5 py-0.5 ' +
-                  (s === 'dq gate'
+                  'whitespace-nowrap rounded border px-1.5 py-0.5 ' +
+                  (s === 'ieso + open-meteo'
                     ? 'border-teal/40 bg-teal-soft text-teal-ink'
                     : s === 'pbip'
                       ? 'border-royal/30 bg-royal-soft text-royal'
@@ -60,22 +60,22 @@ function SystemCard() {
       </dl>
 
       <div className="border-t border-line bg-canvas px-5 py-4">
-        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">Decision · Mar 31, 2026</p>
+        <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">7-Day Forecast · Dec 21–27, 2026</p>
         <div className="mt-2 flex items-end justify-between gap-4">
           <p className="text-sm font-medium leading-snug text-ink">
-            90-day pilot crew
+            Forecast peak
             <br />
-            Eastbank Roads
+            168 h · 90% PI
           </p>
           <p className="tnum text-right font-mono">
-            <span className="block text-2xl font-medium tracking-tight text-teal-ink">1,239</span>
-            <span className="text-[0.6875rem] text-muted">aged 30+ days · 39.7%</span>
+            <span className="block text-2xl font-medium tracking-tight text-teal-ink">19,571 MW</span>
+            <span className="text-[0.6875rem] text-muted">−8.9% vs baseline</span>
           </p>
         </div>
       </div>
 
       <figcaption className="border-t border-line px-5 py-3 font-mono text-[0.625rem] leading-relaxed text-muted">
-        <span className="text-teal-ink">PASS</span> | 24 months | 40 teams | 1,000,000 requests | 15,250 open | 3,119 aged
+        <span className="text-teal-ink">PASS</span> | 9/9 DQ checks | 14/14 pytest | 1,134 anomaly hours | 3 report pages
       </figcaption>
     </figure>
   )

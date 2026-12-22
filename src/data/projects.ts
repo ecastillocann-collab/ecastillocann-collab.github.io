@@ -31,26 +31,28 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    id: 'northbank-311',
-    number: '01',
-    title: 'Northbank 311 — Microsoft Fabric Lakehouse Analytics',
-    subtitle: 'Flagship case study',
-    summary:
-      'End-to-end Fabric lakehouse over 1,000,000 synthetic service requests: SHA-256 source checks, a quarantining data-quality gate, idempotent Delta Lake MERGE, release-versioned gold tables, T-SQL review and a Power BI PBIP report ending in a staffing recommendation.',
-    stack: ['Microsoft Fabric', 'OneLake', 'PySpark', 'Delta Lake', 'Data Factory', 'T-SQL', 'Power BI PBIP', 'DAX'],
-    status: 'Live',
-    repoUrl: 'https://github.com/ecastillocann-collab/northbank-311-fabric-analytics',
-  },
-  {
     id: 'ontario-grid-forecasting',
-    number: '02',
+    number: '01',
     title: 'Ontario Grid Load Forecasting & Peak Anomaly Pipeline',
-    subtitle: 'Python + DuckDB + scikit-learn + Power BI PBIP/TMDL',
+    subtitle: 'Flagship case study · Live IESO + Open-Meteo APIs',
     summary:
-      'Live IESO hourly demand and Open-Meteo weather feed a 12-month walk-forward backtested 7-day hourly forecast (3.56% MAPE vs 6.57% seasonal baseline), weather-adjusted peak anomaly detection, a Gold star schema and a 3-page Power BI PBIP/TMDL report.',
+      'A live daily automated pipeline on $0/mo serverless DuckDB + GitHub Actions compute. Cutting On-Peak forecast error by 50.8% (3.83% vs 7.78% MAPE; 753 MW overall RMSE) gives a tighter hourly picture for Ontario grid reserve and peaker scheduling ahead of extreme weather — the Derecho, cold snaps and heatwaves its anomaly monitor caught.',
     stack: ['Python', 'DuckDB', 'Parquet', 'scikit-learn', 'Power BI PBIP/TMDL', 'GitHub Actions'],
     status: 'Live',
     repoUrl: ONTARIO_GRID_REPO,
+    caseStudyAnchor: 'flagship',
+  },
+  {
+    id: 'northbank-311',
+    number: '02',
+    title: 'Northbank 311 — Microsoft Fabric Lakehouse Analytics',
+    subtitle: 'Enterprise Microsoft Fabric F2 medallion reference architecture',
+    summary:
+      'Fabric F2 medallion build over 1,000,000 synthetic service requests: 83s full run, idempotent Delta Lake MERGE and late-closure reconciliation, designed to transfer directly to municipal 311 and public-sector caseload operations like OPAAC. Ends in a 90-day pilot crew recommendation for Eastbank Roads: 1,239 requests aged 30+ days, 39.7% of the city aged backlog.',
+    stack: ['Microsoft Fabric', 'OneLake', 'PySpark', 'Delta Lake', 'Data Factory', 'T-SQL', 'Power BI PBIP', 'DAX'],
+    status: 'Live',
+    repoUrl: 'https://github.com/ecastillocann-collab/northbank-311-fabric-analytics',
+    caseStudyAnchor: 'case-study-northbank-311',
   },
   {
     id: 'commerce-margin-warehouse',

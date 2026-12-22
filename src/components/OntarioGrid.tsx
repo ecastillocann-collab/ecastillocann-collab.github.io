@@ -231,25 +231,37 @@ function Architecture() {
 export function OntarioGrid() {
   return (
     <section
-      id={ONTARIO_GRID_ANCHOR}
+      id="flagship"
       aria-labelledby="ontario-grid-title"
-      className="border-t border-line py-20 sm:py-28"
+      className="relative py-20 sm:py-28"
     >
+      <span id={ONTARIO_GRID_ANCHOR} aria-hidden="true" className="absolute top-0" />
       <div className="container-page">
         <SectionHeading
-          number="01B"
-          label="Case Study 02 · Live"
+          number="01"
+          label="Flagship"
           id="ontario-grid-title"
           title="Ontario Grid Load Forecasting & Peak Anomaly Pipeline"
         >
           <p>
-            A Python + DuckDB pipeline that ingests live Ontario hourly electricity demand from IESO and hourly weather
-            from Open-Meteo, runs 12-month walk-forward backtested 7-day hourly forecasting, detects weather-adjusted
-            peak load anomalies, and publishes a Gold star schema feeding a 3-page Power BI PBIP/TMDL report.{' '}
+            A live daily automated pipeline: Python + DuckDB ingest Ontario hourly electricity demand from IESO and
+            weather from Open-Meteo, and a scheduled GitHub Actions workflow refreshes the 7-day hourly forecast,
+            weather-adjusted peak anomaly detection and 3-page Power BI PBIP/TMDL report — on{' '}
             <strong className="font-semibold text-ink">
-              The weather-aware model cuts forecast error{' '}
-              <span className="tnum font-mono text-[0.95em]">45.8%</span> against a seasonal baseline.
+              <span className="tnum font-mono text-[0.95em]">$0/mo</span> serverless DuckDB + GitHub Actions compute
             </strong>
+            .
+          </p>
+          <p className="mt-4">
+            <strong className="font-semibold text-ink">
+              Why it matters: the weather-aware model cuts On-Peak forecast error by{' '}
+              <span className="tnum font-mono text-[0.95em]">50.8%</span>{' '}
+              (<span className="tnum font-mono text-[0.95em]">3.83%</span> vs{' '}
+              <span className="tnum font-mono text-[0.95em]">7.78%</span> On-Peak MAPE;{' '}
+              <span className="tnum font-mono text-[0.95em]">753 MW</span> overall RMSE)
+            </strong>{' '}
+            — a tighter hourly picture for Ontario grid reserve and peaker scheduling ahead of extreme weather such as
+            the Derecho, cold snaps and heatwaves the anomaly monitor caught.
           </p>
         </SectionHeading>
 
@@ -296,7 +308,7 @@ export function OntarioGrid() {
 
         <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-[0.8125rem] leading-relaxed text-muted">
-            Built on live public data: Ontario IESO hourly demand and Open-Meteo weather for Toronto, 2022-01-01 to
+            Built on live public data, refreshed daily by GitHub Actions: Ontario IESO hourly demand and Open-Meteo weather for Toronto, 2022-01-01 to
             2026-12-20. Every forecast feature is available at a 7-day horizon, and anomalies are scored on
             out-of-sample expected demand.
           </p>

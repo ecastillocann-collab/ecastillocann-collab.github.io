@@ -131,14 +131,24 @@ function Decision() {
 
 export function Flagship() {
   return (
-    <section id="flagship" aria-labelledby="flagship-title" className="py-20 sm:py-28">
+    <section id="case-study-northbank-311" aria-labelledby="flagship-title" className="border-t border-line py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="01" label="Flagship" id="flagship-title" title="Northbank 311 — Microsoft Fabric Lakehouse Analytics">
+        <SectionHeading number="01B" label="Case Study 02 · Live" id="flagship-title" title="Northbank 311 — Microsoft Fabric Lakehouse Analytics">
           <p>
+            An <strong className="font-semibold text-ink">enterprise Microsoft Fabric F2 medallion reference
+            architecture</strong> — <span className="tnum font-mono text-[0.95em] text-ink">83s</span> full run,
+            idempotent Delta Lake <span className="font-mono text-[0.95em] text-ink">MERGE</span> and late-closure
+            reconciliation — designed to transfer directly to municipal 311 and public-sector caseload operations like
+            OPAAC.
+          </p>
+          <p className="mt-4">
             Would <span className="tnum font-mono text-[0.95em] text-ink">4,000</span> late-reported closure records
-            change which team should get an extra service crew? An end-to-end Fabric build — ingestion, data-quality
-            gates, idempotent Delta merges, reconciliation, T-SQL review and Power BI — answered it.{' '}
-            <strong className="font-semibold text-ink">After the correction, Eastbank Roads was still first.</strong>
+            change which team should get an extra service crew?{' '}
+            <strong className="font-semibold text-ink">After the correction, Eastbank Roads was still first</strong> —{' '}
+            <span className="tnum font-mono text-[0.95em] text-ink">1,239</span> requests aged 30+ days,{' '}
+            <span className="tnum font-mono text-[0.95em] text-ink">39.7%</span> of the city aged backlog and a{' '}
+            <span className="tnum font-mono text-[0.95em] text-ink">63.5%</span> aged share of open — supporting a
+            90-day pilot crew.
           </p>
         </SectionHeading>
 

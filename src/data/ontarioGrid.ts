@@ -1,9 +1,8 @@
 /**
- * Case Study #2 — Ontario Grid Load Forecasting & Peak Anomaly Pipeline.
+ * Case Study #1 (Flagship) — Ontario Grid Load Forecasting & Peak Anomaly Pipeline.
  *
  * Every figure below is taken from the project README and the verified Gold
- * outputs. The repository is verified locally but not yet pushed to GitHub, so
- * no repository URL is published here on purpose.
+ * outputs.
  */
 import type { DashboardView } from './dashboard'
 
