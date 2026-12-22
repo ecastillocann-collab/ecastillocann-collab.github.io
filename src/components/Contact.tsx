@@ -1,5 +1,78 @@
+import { useEffect, useRef, useState } from 'react'
 import { site } from '../data/site'
-import { ArrowUpRight, GitHubIcon, MailIcon } from './Icons'
+import { ArrowUpRight, CheckIcon, CopyIcon, GitHubIcon, MailIcon } from './Icons'
+
+const secondaryButton =
+  'inline-flex h-12 items-center gap-2.5 rounded-md border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/5 focus-visible:border-white/70'
+
+function fallbackCopy(text: string): boolean {
+  try {
+    const textarea = document.createElement('textarea')
+    textarea.value = text
+    textarea.setAttribute('readonly', '')
+    textarea.style.position = 'fixed'
+    textarea.style.top = '0'
+    textarea.style.left = '-9999px'
+    document.body.appendChild(textarea)
+    textarea.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(textarea)
+    return ok
+  } catch {
+    return false
+  }
+}
+
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  async function handleCopy() {
+    let ok = false
+    try {
+      await navigator.clipboard.writeText(site.email)
+      ok = true
+    } catch {
+      ok = fallbackCopy(site.email)
+    }
+    if (!ok) return
+
+    setCopied(true)
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={copied ? 'Email address copied' : `Copy email address ${site.email}`}
+        className={`${secondaryButton} justify-center`}
+      >
+        {copied ? (
+          <CheckIcon className="shrink-0 text-white" />
+        ) : (
+          <CopyIcon className="shrink-0 text-white/70" />
+        )}
+        {/* Both labels share one grid cell so the button width never shifts when the state changes. */}
+        <span className="grid text-left">
+          <span className={`col-start-1 row-start-1 ${copied ? 'invisible' : ''}`} aria-hidden="true">
+            Copy email
+          </span>
+          <span className={`col-start-1 row-start-1 ${copied ? '' : 'invisible'}`} aria-hidden="true">
+            Copied
+          </span>
+        </span>
+      </button>
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? 'Email address copied to clipboard' : ''}
+      </span>
+    </>
+  )
+}
 
 export function Contact() {
   return (
@@ -31,11 +104,12 @@ export function Contact() {
             <MailIcon className="shrink-0" />
             <span className="min-w-0 [overflow-wrap:anywhere]">{site.email}</span>
           </a>
+          <CopyEmailButton />
           <a
             href={site.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2.5 rounded-md border border-white/25 px-5 text-sm font-medium text-white transition-colors hover:border-white/60"
+            className={secondaryButton}
           >
             <GitHubIcon className="shrink-0" />
             github.com/ecastillocann-collab
