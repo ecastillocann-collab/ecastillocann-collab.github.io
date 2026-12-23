@@ -39,9 +39,9 @@ export const saasDashboards: DashboardView[] = [
     src: './images/03-sbc-margin-quality-audit.png',
     width: 1920,
     height: 1080,
-    alt: 'SBC & Margin Quality page, TTM 2025Q4–2026Q3: Cloud & Security median SBC 21.42% of revenue, Hyperscale & Platform 8.88%, peak SBC outlier GTLB 26.29%, dbt & warehouse quality gate 58 / 58 PASS (14 models, 2 SCD2 snapshots, 42 dbt tests, 5/5 freshness, 19/19 pytest); GAAP operating margin vs SBC % drag, ex-SBC operating margin and FCF margin by peer tier; Top 10 highest SBC % of revenue peers led by GTLB, SNOW, ZS, FROG and S.',
+    alt: 'SBC & Margin Quality page, TTM 2025Q4–2026Q3: Cloud & Security median SBC 21.42% of revenue, Hyperscale & Platform 8.88%, peak SBC outlier GTLB 26.29%, dbt & warehouse quality gate 58 / 58 PASS (14 models, 2 SCD2 snapshots, 42 dbt tests, 5/5 freshness, 21/21 pytest); GAAP operating margin vs SBC % drag, ex-SBC operating margin and FCF margin by peer tier; Top 10 highest SBC % of revenue peers led by GTLB, SNOW, ZS, FROG and S.',
     caption:
-      'TTM 2025Q4–2026Q3 equity-dilution bridge by peer tier: GAAP operating margin vs SBC % of revenue, ex-SBC operating margin and FCF margin. Cloud & Security carries a 21.42% median SBC drag vs 8.88% for Hyperscale & Platform; GTLB leads the highest-SBC peers at 26.29%. Governance gate: 58 / 58 dbt build PASS, 19/19 pytest.',
+      'TTM 2025Q4–2026Q3 equity-dilution bridge by peer tier: GAAP operating margin vs SBC % of revenue, ex-SBC operating margin and FCF margin. Cloud & Security carries a 21.42% median SBC drag vs 8.88% for Hyperscale & Platform; GTLB leads the highest-SBC peers at 26.29%. Governance gate: 58 / 58 dbt build PASS, 21/21 pytest.',
   },
 ]
 
@@ -50,7 +50,7 @@ export const saasMetrics = [
   { value: '1,583', label: 'Scored company-quarters', detail: '2018Q1 – 2026Q4 · 36 quarters' },
   { value: '58 / 58', label: 'dbt build passing', detail: '14 models · 2 SCD2 · 42 tests' },
   { value: '5 / 5', label: 'dbt source freshness passing', detail: 'SEC · FRED · BLS sources' },
-  { value: '19 / 19', label: 'pytest tests passing', detail: 'Parsers · derivation · invariants' },
+  { value: '21 / 21', label: 'pytest tests passing', detail: 'Parsers · derivation · invariants' },
   { value: '$0/mo', label: 'Weekly refresh compute', detail: 'Public-repo GitHub Actions' },
 ] as const
 
@@ -78,7 +78,7 @@ export const saasFindings: SaasFinding[] = [
   {
     id: 'sbc-drag',
     kicker: 'SBC drag · TTM 2025Q4–2026Q3',
-    headline: 'Equity dilution hides inside GAAP margins',
+    headline: 'FCF margins hide the cost of equity compensation',
     body:
       'Cloud & Security peers spend far more of revenue on stock-based compensation than Hyperscale & Platform, so FCF margin alone masks a ~20% revenue equity-dilution transfer in the SBC-heavy tiers.',
     stats: [

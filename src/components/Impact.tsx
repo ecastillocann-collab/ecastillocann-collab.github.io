@@ -20,9 +20,9 @@ const items: ImpactItem[] = [
   {
     figure: '716',
     figureLabel: 'PDF summaries matched',
-    secondary: { figure: '459 → 31', label: 'unmatched records' },
+    secondary: { figure: '459', label: 'unmatched records triaged' },
     title: 'Python document-matching automation',
-    body: 'Automated matching of 716 PDF summaries to arbitration awards, then narrowed 459 unmatched records to 31 by grouping on dispute type.',
+    body: 'Automated matching of 716 PDF summaries to arbitration awards, then triaged 459 unmatched records, prioritizing 31 for first review by grouping on dispute type.',
     tags: ['Python', 'Automation', 'Document Matching'],
   },
   {
@@ -47,7 +47,7 @@ export function Impact() {
   return (
     <section id="impact" aria-labelledby="impact-title" className="border-t border-line py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="03" label="Enterprise Impact" id="impact-title" title="Selected enterprise impact.">
+        <SectionHeading number="05" label="Enterprise Impact" id="impact-title" title="Selected enterprise impact.">
           <p>
             Production analytics and automation inside an Ontario public-sector commission. Work is described at the level of method
             and scale; no internal data is shown.

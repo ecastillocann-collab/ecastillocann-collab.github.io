@@ -133,10 +133,10 @@ export function Flagship() {
   return (
     <section id="case-study-northbank-311" aria-labelledby="flagship-title" className="border-t border-line py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="01B" label="Case Study 02 · Live" id="flagship-title" title="Northbank 311 — Microsoft Fabric Lakehouse Analytics">
+        <SectionHeading number="02" label="Case Study 02 · Live" id="flagship-title" title="Northbank 311 — Microsoft Fabric Lakehouse Analytics">
           <p>
-            An <strong className="font-semibold text-ink">enterprise Microsoft Fabric F2 medallion reference
-            architecture</strong> — <span className="tnum font-mono text-[0.95em] text-ink">83s</span> full run,
+            A <strong className="font-semibold text-ink">Microsoft Fabric F2 medallion portfolio
+            project</strong> — <span className="tnum font-mono text-[0.95em] text-ink">83s</span> full run,
             idempotent Delta Lake <span className="font-mono text-[0.95em] text-ink">MERGE</span> and late-closure
             reconciliation — designed to transfer directly to municipal 311 and public-sector caseload operations like
             OPAAC.

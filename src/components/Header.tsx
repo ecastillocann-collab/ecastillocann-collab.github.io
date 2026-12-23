@@ -77,14 +77,14 @@ export function Header() {
         className="border-t border-line bg-canvas lg:hidden"
       >
         <ul className="container-page grid grid-cols-2 gap-x-4 py-3 sm:grid-cols-3">
-          {navLinks.map((l, i) => (
+          {navLinks.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="flex items-baseline gap-2 py-2.5 text-sm text-ink"
               >
-                <span className="tnum font-mono text-[0.6875rem] text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <span className="tnum font-mono text-[0.6875rem] text-muted">{l.number}</span>
                 {l.label}
               </a>
             </li>

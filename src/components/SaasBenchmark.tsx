@@ -119,7 +119,7 @@ export function SaasBenchmark() {
     <section id={SAAS_BENCHMARK_ANCHOR} aria-labelledby="saas-benchmark-title" className="border-t border-line py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
-          number="01C"
+          number="03"
           label="Case Study 03 · Live"
           id="saas-benchmark-title"
           title="Public Software & SaaS Margin & Efficiency Benchmark"
@@ -130,7 +130,7 @@ export function SaasBenchmark() {
             <span className="font-mono text-[0.95em] text-ink">BLS Software Employment &amp; CPI-U</span> — land in{' '}
             <span className="font-mono text-[0.95em] text-ink">DuckDB</span> and are modelled by{' '}
             <span className="font-mono text-[0.95em] text-ink">dbt Core</span> into a Kimball star schema (14 models, 2
-            SCD2 snapshots, 42 dbt tests, 5/5 freshness, 19/19 pytest), published as a{' '}
+            SCD2 snapshots, 42 dbt tests, 5/5 freshness, 21/21 pytest), published as a{' '}
             <span className="font-mono text-[0.95em] text-ink">Power BI PBIP/TMDL</span> semantic model with 28 explicit
             DAX measures.
           </p>
@@ -179,6 +179,7 @@ export function SaasBenchmark() {
             <p className="font-mono text-[0.6875rem] text-muted">PBIP · TMDL semantic model · 28 DAX measures</p>
           </div>
           <DashboardViewer items={saasDashboards} reportLabel="SaaS Benchmark" idPrefix="saas-benchmark" />
+          <p className="mt-4 font-mono text-[0.6875rem] text-muted">Report preview rendered from Gold data</p>
         </div>
 
         <div className="mt-16">

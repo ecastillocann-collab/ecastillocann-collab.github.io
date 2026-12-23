@@ -43,7 +43,7 @@ export const dashboards: DashboardView[] = [
 export const metrics = [
   { value: '1,000,000', label: 'Synthetic service requests', detail: 'Apr 2024 – Mar 2026' },
   { value: 'F2', label: 'Fabric capacity', detail: 'Canada East' },
-  { value: '83s', label: 'Full pipeline run', detail: 'Ingest → validate → merge → aggregate' },
+  { value: '83s', label: 'Full run (F2), measured', detail: 'Ingest → validate → merge → aggregate' },
   { value: 'MERGE', label: 'Idempotent Delta Lake', detail: 'Update only if revision is newer' },
   { value: '36', label: 'Invalid rows quarantined', detail: 'nb311_rejects' },
   { value: '4,000', label: 'Late March closures', detail: 'Restated cleanly by effective date' },
@@ -53,6 +53,6 @@ export const pipeline = [
   { step: '01', label: 'OneLake', detail: 'Bronze raw copies, SHA-256 checked' },
   { step: '02', label: 'Bronze / Silver / Gold', detail: 'Delta Lakehouse, releases A · B · C' },
   { step: '03', label: 'PySpark / Data Factory', detail: 'DQ gate, MERGE, VERIFY pipeline' },
-  { step: '04', label: 'T-SQL Star Schema', detail: 'SQL analytics endpoint review' },
+  { step: '04', label: 'T-SQL review queries', detail: 'SQL analytics endpoint review' },
   { step: '05', label: 'Power BI PBIP / DAX', detail: 'Semantic model + report pages' },
 ] as const

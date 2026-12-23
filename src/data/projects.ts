@@ -46,9 +46,9 @@ export const projects: Project[] = [
     id: 'northbank-311',
     number: '02',
     title: 'Northbank 311 — Microsoft Fabric Lakehouse Analytics',
-    subtitle: 'Enterprise Microsoft Fabric F2 medallion reference architecture',
+    subtitle: 'Microsoft Fabric F2 medallion portfolio project',
     summary:
-      'Fabric F2 medallion build over 1,000,000 synthetic service requests: 83s full run, idempotent Delta Lake MERGE and late-closure reconciliation, designed to transfer directly to municipal 311 and public-sector caseload operations like OPAAC. Ends in a 90-day pilot crew recommendation for Eastbank Roads: 1,239 requests aged 30+ days, 39.7% of the city aged backlog.',
+      'Fabric F2 medallion build over 1,000,000 synthetic service requests: measured 83s full run, idempotent Delta Lake MERGE and late-closure reconciliation, designed to transfer directly to municipal 311 and public-sector caseload operations like OPAAC. Ends in a 90-day pilot crew recommendation for Eastbank Roads: 1,239 requests aged 30+ days, 39.7% of the city aged backlog.',
     stack: ['Microsoft Fabric', 'OneLake', 'PySpark', 'Delta Lake', 'Data Factory', 'T-SQL', 'Power BI PBIP', 'DAX'],
     status: 'Live',
     repoUrl: 'https://github.com/ecastillocann-collab/northbank-311-fabric-analytics',
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     title: 'Public Software & SaaS Margin & Efficiency Benchmark',
     subtitle: 'Live SEC EDGAR + FRED + BLS APIs · dbt Core Kimball + SCD2',
     summary:
-      'Live public APIs (SEC EDGAR XBRL, FRED 10Y Treasury, BLS software employment & CPI-U) into DuckDB and a dbt Core Kimball star schema with SCD2 snapshots: 49 US-GAAP software peers, 1,583 scored company-quarters, 58/58 dbt build and 19/19 pytest passing, $0/mo weekly GitHub Actions refresh. Across the ZIRP → Higher-for-Longer shift, median peer YoY growth fell 13.00 pp while GAAP operating margin expanded 8.89 pp.',
+      'Live public APIs (SEC EDGAR XBRL, FRED 10Y Treasury, BLS software employment & CPI-U) into DuckDB and a dbt Core Kimball star schema with SCD2 snapshots: 49 US-GAAP software peers, 1,583 scored company-quarters, 58/58 dbt build and 21/21 pytest passing, $0/mo weekly GitHub Actions refresh. Across the ZIRP → Higher-for-Longer shift, median peer YoY growth fell 13.00 pp while GAAP operating margin expanded 8.89 pp.',
     stack: ['Python', 'DuckDB', 'dbt Core', 'Kimball', 'SCD Type 2', 'Power BI PBIP/TMDL', 'GitHub Actions'],
     status: 'Live',
     repoUrl: 'https://github.com/ecastillocann-collab/saas-benchmark-dbt-portfolio',

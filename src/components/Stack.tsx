@@ -11,7 +11,7 @@ const capabilities: Capability[] = [
   {
     code: 'A',
     title: 'BI & Semantic Modeling',
-    summary: 'Source-controlled semantic models that executives read weekly.',
+    summary: 'Semantic models for weekly executive reporting, version-controlled in my portfolio projects.',
     items: [
       { name: 'Power BI', note: 'Reports & semantic models' },
       { name: 'PBIP / TMDL', note: 'Projects under version control' },
@@ -53,7 +53,7 @@ export function Stack() {
   return (
     <section id="stack" aria-labelledby="stack-title" className="border-t border-line bg-card/40 py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="04" label="Stack" id="stack-title" title="Technical stack, by capability." />
+        <SectionHeading number="06" label="Stack" id="stack-title" title="Technical stack, by capability." />
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
           {capabilities.map((c) => (

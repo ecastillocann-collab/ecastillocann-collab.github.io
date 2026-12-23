@@ -96,7 +96,7 @@ export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="border-t border-line bg-card/40 py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="02" label="Projects" id="projects-title" title="A portfolio built one verified case study at a time.">
+        <SectionHeading number="04" label="Projects" id="projects-title" title="A portfolio built one verified case study at a time.">
           <p>
             Each project ships with its data model, pipeline, tests and report — then lands here.
           </p>

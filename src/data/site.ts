@@ -7,10 +7,11 @@ export const site = {
   availability: 'Available for remote roles — US & Canada',
 } as const
 
+/** `number` matches the section's on-page number and is shown in the mobile menu. */
 export const navLinks = [
-  { href: '#flagship', label: 'Flagship' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#impact', label: 'Enterprise Impact' },
-  { href: '#stack', label: 'Stack' },
-  { href: '#contact', label: 'Contact' },
+  { href: '#flagship', number: '01', label: 'Flagship' },
+  { href: '#projects', number: '04', label: 'Projects' },
+  { href: '#impact', number: '05', label: 'Enterprise Impact' },
+  { href: '#stack', number: '06', label: 'Stack' },
+  { href: '#contact', number: '07', label: 'Contact' },
 ] as const

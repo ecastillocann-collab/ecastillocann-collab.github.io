@@ -239,14 +239,14 @@ export function OntarioGrid() {
       <div className="container-page">
         <SectionHeading
           number="01"
-          label="Flagship"
+          label="Case Study 01 · Live"
           id="ontario-grid-title"
           title="Ontario Grid Load Forecasting & Peak Anomaly Pipeline"
         >
           <p>
             A live daily automated pipeline: Python + DuckDB ingest Ontario hourly electricity demand from IESO and
             weather from Open-Meteo, and a scheduled GitHub Actions workflow refreshes the 7-day hourly forecast,
-            weather-adjusted peak anomaly detection and 3-page Power BI PBIP/TMDL report — on{' '}
+            weather-adjusted peak anomaly detection and the Gold data behind the 3-page Power BI report — on{' '}
             <strong className="font-semibold text-ink">
               <span className="tnum font-mono text-[0.95em]">$0/mo</span> serverless DuckDB + GitHub Actions compute
             </strong>

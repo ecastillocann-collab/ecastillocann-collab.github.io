@@ -79,7 +79,7 @@ export function Contact() {
     <footer id="contact" aria-labelledby="contact-title" className="bg-ink text-white">
       <div className="container-page py-20 sm:py-28">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">
-          <span className="tnum text-white">05</span>
+          <span className="tnum text-white">07</span>
           <span className="mx-2 text-white/30" aria-hidden="true">
             /
           </span>

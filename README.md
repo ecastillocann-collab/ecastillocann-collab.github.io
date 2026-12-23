@@ -1,19 +1,33 @@
 # Erick Castillo-Canas — Portfolio
 
-A single-page portfolio for remote Senior BI, Analytics Engineering and Data Engineering roles. It covers BI architecture, Microsoft Fabric, Power BI semantic modeling and analytics engineering.
+Single-page portfolio for remote Senior BI, Analytics Engineering and Data Engineering roles.
 
-Built with **Vite + React + TypeScript + Tailwind CSS v4**. The fonts (Inter, JetBrains Mono) are self-hosted through `@fontsource-variable`. The build is fully static.
+**Live site:** https://ecastillocann-collab.github.io/
+
+## Case studies
+
+1. **[Ontario Grid Load Forecasting & Peak Anomaly Pipeline](https://github.com/ecastillocann-collab/ontario-grid-forecast-pipeline)**: Python and DuckDB ingest IESO demand and Open-Meteo weather. A daily GitHub Actions workflow refreshes the 7-day hourly forecast, the peak anomaly detection and the Gold data behind a 3-page Power BI report.
+2. **[Northbank 311 — Microsoft Fabric Lakehouse Analytics](https://github.com/ecastillocann-collab/northbank-311-fabric-analytics)**: a Microsoft Fabric F2 medallion portfolio project over 1,000,000 synthetic service requests, with idempotent Delta Lake `MERGE` and late-closure reconciliation. All records are synthetic and describe a fictional city.
+3. **[Public Software & SaaS Margin & Efficiency Benchmark](https://github.com/ecastillocann-collab/saas-benchmark-dbt-portfolio)**: SEC EDGAR, FRED and BLS data in DuckDB, modelled with dbt Core into a Kimball star schema with SCD2 snapshots, covering 49 US-GAAP software peers.
 
 ## Sections
 
-1. **Hero**: positioning, availability and a system card for the Northbank pipeline
-2. **01 / Flagship**: Northbank 311, a Microsoft Fabric lakehouse case study. It includes an accessible 3-tab Power BI viewer with a lightbox, a metrics strip, the staffing decision and the architecture flow.
-3. **02 / Projects**: a grid rendered from `src/data/projects.ts`
-4. **03 / Enterprise Impact**: OPAAC work, described without internal data
-5. **04 / Stack**: a 3-column capability matrix
-6. **05 / Contact**: the footer
+| No. | Section | Content |
+| --- | --- | --- |
+| – | Hero | Positioning, availability and a system card for the Ontario Grid pipeline |
+| 01 | Ontario Grid | Case Study 01: metrics, report viewer, grid anomalies, architecture |
+| 02 | Northbank 311 | Case Study 02: metrics, report viewer, staffing decision, architecture |
+| 03 | SaaS Benchmark | Case Study 03: metrics, report viewer, findings, architecture |
+| 04 | Projects | Card grid linking to the three case studies |
+| 05 | Enterprise Impact | OPAAC work, described without internal data |
+| 06 | Stack | Three-column capability matrix |
+| 07 | Contact | Email, copy-email button and GitHub |
 
-## Commands
+## Stack
+
+Vite 7, React 19, TypeScript and Tailwind CSS 4. Inter and JetBrains Mono are self-hosted through `@fontsource-variable`. The build is fully static.
+
+## Local development
 
 ```sh
 npm install
@@ -22,18 +36,24 @@ npm run build      # type-check (tsc -b) + production build to dist/
 npm run preview    # serve the built dist/ locally
 ```
 
-## Adding case studies
+## Editing content
 
-The project grid comes from **`src/data/projects.ts`**, which exports a typed `Project[]`:
+| File | Content |
+| --- | --- |
+| `src/data/ontarioGrid.ts` | Ontario Grid report pages, metrics, anomalies, pipeline |
+| `src/data/northbank.ts` | Northbank 311 report pages, metrics, pipeline |
+| `src/data/saasBenchmark.ts` | SaaS Benchmark report pages, metrics, findings, pipeline |
+| `src/data/projects.ts` | Project cards (typed `Project[]`) |
+| `src/data/site.ts` | Contact details and navigation links |
 
-```ts
-{ id, number, title, subtitle?, summary, stack: string[], status: 'Live' | 'In Progress' | 'Queued', repoUrl?, liveUrl?, caseStudyAnchor?, statusNote? }
-```
+Section introductions, Enterprise Impact and Stack copy live in their components under `src/components/`.
 
-When a project ships, set its `status` to `'Live'` and add a `repoUrl` (and/or `liveUrl`). Only Live cards are linked. The Northbank content (dashboards, metrics, pipeline) is in `src/data/northbank.ts`, and the contact details are in `src/data/site.ts`.
+To add a project card, append to `projects.ts`. Set `status` to `'Live'` and add a `repoUrl`, `liveUrl` or `caseStudyAnchor`; only Live cards are linked.
 
-## Notes
+## Deployment
 
-- `vite.config.ts` uses `base: './'`, so `dist/` works from any host path. Images are referenced as `./images/...` from `public/images/`.
-- `og:image` points to `/images/01-service-operations.png`. Once the production domain is known, change it to an absolute URL so social previews resolve reliably.
-- All Northbank 311 records are synthetic and describe a fictional city.
+Every push to `main` runs `.github/workflows/deploy-pages.yml`, which builds the site and deploys `dist/` to GitHub Pages. The workflow can also be started manually.
+
+- Images live in `public/images/` and are referenced as `./images/...`; `vite.config.ts` uses `base: './'`.
+- `og:image` in `index.html` is the absolute URL https://ecastillocann-collab.github.io/images/01-grid-overview-forecast.png.
+- `public/robots.txt` and `public/sitemap.xml` are copied to the site root.
