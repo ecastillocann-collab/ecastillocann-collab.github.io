@@ -14,8 +14,8 @@ const items: ImpactItem[] = [
     figure: '4',
     figureLabel: 'programs',
     title: 'Weekly executive Power BI models',
-    body: 'Built weekly executive reporting across four programs on Dynamics 365 data, shaped in Power Query on a shared fiscal calendar, with DAX intake and carry-forward forecasting.',
-    tags: ['Power BI', 'Dynamics 365', 'Power Query', 'DAX', 'Forecasting'],
+    body: 'Rebuilt the weekly executive Activity Summary on a direct Dataverse connection, replacing manual Dynamics 365 exports. Four programs modelled in Power Query on a shared fiscal calendar, with DAX intake measures and carry-forward forecasting.',
+    tags: ['Power BI', 'Dataverse', 'Dynamics 365', 'Power Query', 'DAX', 'Forecasting'],
   },
   {
     figure: '716',

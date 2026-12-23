@@ -44,7 +44,7 @@ const capabilities: Capability[] = [
       { name: 'Python', note: 'Automation & verification' },
       { name: 'Azure Blob Storage', note: 'Storage audits' },
       { name: 'PowerShell / AzCopy', note: 'Inventory scripting' },
-      { name: 'Dynamics 365', note: 'Operational source system' },
+      { name: 'Dataverse / Dynamics 365', note: 'Direct Power BI source connection' },
     ],
   },
 ]
