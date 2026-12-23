@@ -36,7 +36,7 @@ export const projects: Project[] = [
     title: 'Ontario Grid Load Forecasting & Peak Anomaly Pipeline',
     subtitle: 'Flagship case study · Live IESO + Open-Meteo APIs',
     summary:
-      'A live daily automated pipeline on $0/mo serverless DuckDB + GitHub Actions compute. Cutting On-Peak forecast error by 50.8% (3.83% vs 7.78% MAPE; 753 MW overall RMSE) gives a tighter hourly picture for Ontario grid reserve and peaker scheduling ahead of extreme weather — the Derecho, cold snaps and heatwaves its anomaly monitor caught.',
+      'A live daily automated pipeline on $0/mo serverless DuckDB + GitHub Actions compute. Cutting On-Peak forecast error by 35.6% (5.01% vs 7.78% MAPE; 1,060.86\u00a0MW overall RMSE) gives a tighter hourly picture for Ontario grid reserve and peaker scheduling ahead of extreme weather — the Derecho, cold snaps and heatwaves its anomaly monitor caught.',
     stack: ['Python', 'DuckDB', 'Parquet', 'scikit-learn', 'Power BI PBIP/TMDL', 'GitHub Actions'],
     status: 'Live',
     repoUrl: ONTARIO_GRID_REPO,

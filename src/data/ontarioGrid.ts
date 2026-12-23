@@ -17,9 +17,9 @@ export const gridDashboards: DashboardView[] = [
     src: './images/01-grid-overview-forecast.png',
     width: 1920,
     height: 1080,
-    alt: 'Ontario Grid Operations Power BI page: latest 14-day peak 20,183 MW, 7-day forecast peak 19,571 MW (−8.9% vs baseline), walk-forward model MAPE 3.56% (−45.8% vs baseline), pipeline DQ health 9 / 9 PASS; 14 days of actual hourly demand flowing into the 7-day HistGradientBoosting forecast with a 90% band and 168h baseline; U-shaped demand vs temperature curve; 24-hour load profile by Ontario TOU peak period.',
+    alt: 'Ontario Grid Operations Power BI page: latest 14-day peak 20,183 MW, 7-day forecast peak 19,571 MW (−8.9% vs baseline; average 90% band ±1,408 MW), walk-forward model MAPE 4.50% (−31.5% vs baseline; forecast weather, 7-day origin; Naive 6.57%; On-Peak −35.6%), pipeline DQ health 9 / 9 PASS; 14 days of actual hourly demand flowing into the 7-day HistGradientBoosting forecast with a 90% band and 168h baseline; U-shaped demand vs temperature curve; 24-hour load profile by Ontario TOU peak period.',
     caption:
-      '14 days of actual hourly Ontario demand flowing into the 168-hour weather-aware HistGradientBoosting forecast with a calibrated 90% interval — 1,579 MW (8.9%) below the Seasonal Naive baseline on average — plus the U-shaped temperature sensitivity curve and the TOU 24-hour load profile.',
+      '14 days of actual hourly Ontario demand flowing into the 168-hour weather-aware HistGradientBoosting forecast with a calibrated 90% interval (±1,408 MW on average) — 1,579 MW (8.9%) below the Seasonal Naive baseline on average — plus the 4.50% walk-forward MAPE on forecast weather (−31.5% vs baseline), the U-shaped temperature sensitivity curve and the TOU 24-hour load profile.',
   },
   {
     id: 'grid-peak-anomaly-monitor',
@@ -39,23 +39,26 @@ export const gridDashboards: DashboardView[] = [
     src: './images/03-model-accuracy-audit.png',
     width: 1920,
     height: 1080,
-    alt: 'Ontario Grid Model Accuracy & Audit Power BI page: HistGradientBoosting MAPE 3.56% (WAPE 3.58%, RMSE 753 MW, 8,473 hours) vs Seasonal Naive 168h MAPE 6.57%, On-Peak MAPE reduction −50.8% (3.83% vs 7.78%), 9 / 9 automated DQ controls passing; monthly walk-forward MAPE comparison for 2026; accuracy breakdown by TOU period and season; pipeline data-quality scorecard.',
+    alt: 'Ontario Grid Model Accuracy & Audit Power BI page: HistGradientBoosting MAPE 4.50% (−31.5% vs baseline; WAPE 4.61%, RMSE 1,061 MW) vs Seasonal Naive 168h MAPE 6.57%, On-Peak MAPE reduction −35.6% (5.01% vs 7.78%), 9 / 9 automated DQ controls passing; monthly 2026 walk-forward MAPE comparison on archived forecast weather with a 7-day rolling origin over 8,473 hours, beating the baseline in 11 of 12 months; accuracy breakdown by TOU period and season, including Summer 6.23% vs 9.60% (−35.1%); pipeline data-quality scorecard.',
     caption:
-      '12-month expanding-window walk-forward audit over 8,473 out-of-sample hours: 3.56% MAPE vs 6.57% for the 168-hour Seasonal Naive (−45.8%; −50.8% On-Peak), with TOU and seasonal breakdowns and the live 9 / 9 PASS data-quality scorecard.',
+      '12-month walk-forward audit on archived forecast weather with a 7-day rolling origin, over 8,473 out-of-sample hours: 4.50% MAPE vs 6.57% for the 168-hour Seasonal Naive (−31.5%; −35.6% On-Peak; −35.1% Summer), ahead in 11 of 12 months, with TOU and seasonal breakdowns and the live 9 / 9 PASS data-quality scorecard.',
   },
 ]
 
-/** Walk-forward backtest, 2026-01 → 2026-12, 8,473 hourly rows. */
+/**
+ * Walk-forward backtest on archived forecast weather, 7-day rolling origin,
+ * 2026-01 → 2026-12, 8,473 hourly rows.
+ */
 export const accuracy = {
-  modelMape: 3.56,
+  modelMape: 4.5,
   baselineMape: 6.57,
-  wape: '3.58%',
-  rmse: '753 MW',
+  wape: '4.61%',
+  rmse: '1,060.86 MW',
   hours: '8,473',
   reductions: [
-    { value: '−45.8%', label: 'overall' },
-    { value: '−50.8%', label: 'On-Peak' },
-    { value: '−59.0%', label: 'Summer cooling peaks' },
+    { value: '−31.5%', label: 'overall' },
+    { value: '−35.6%', label: 'On-Peak' },
+    { value: '−35.1%', label: 'Summer cooling peaks' },
   ],
 } as const
 
@@ -81,7 +84,7 @@ export const gridMetrics = [
     detail: [['24 Silver gaps', 'quarantined'], ['silver_rejects']],
   },
   {
-    value: '14 / 14',
+    value: '26 / 26',
     label: 'pytest tests passing',
     detail: [['GitHub Actions'], ['daily refresh', 'workflow']],
   },

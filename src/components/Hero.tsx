@@ -6,7 +6,7 @@ const cardRows: Array<[string, string]> = [
   ['period', '2022-01-01 → 2026-12-20'],
   ['refresh', 'daily · GitHub Actions CI'],
   ['compute', '$0/mo · serverless DuckDB'],
-  ['model', '3.56% MAPE · −50.8% On-Peak'],
+  ['model', '4.50% MAPE · −35.6% On-Peak'],
   ['dq.checks', '9/9 passing'],
   ['backtest', '8,473 h · walk-forward 12 mo'],
 ]
@@ -75,7 +75,7 @@ function SystemCard() {
       </div>
 
       <figcaption className="border-t border-line px-5 py-3 font-mono text-[0.625rem] leading-relaxed text-muted">
-        <span className="text-teal-ink">PASS</span> | 9/9 DQ checks | 14/14 pytest | 1,134 anomaly hours | 3 report pages
+        <span className="text-teal-ink">PASS</span> | 9/9 DQ checks | 26/26 pytest | 1,134 anomaly hours | 3 report pages
       </figcaption>
     </figure>
   )

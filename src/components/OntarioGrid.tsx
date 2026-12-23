@@ -31,8 +31,11 @@ function AccuracyCell() {
       <dt className={metricLabel}>Walk-forward MAPE · HistGradientBoosting</dt>
       <dd className={metricValue}>{accuracy.modelMape.toFixed(2)}%</dd>
       <dd className={metricDetail}>
-        {accuracy.wape} WAPE · {accuracy.rmse} RMSE · {accuracy.hours}-hour 12-month backtest
+        <span className="whitespace-nowrap">{accuracy.wape} WAPE ·</span>{' '}
+        <span className="whitespace-nowrap">{accuracy.rmse} RMSE ·</span>{' '}
+        <span className="whitespace-nowrap">{accuracy.hours}-hour 12-month backtest</span>
       </dd>
+      <dd className={`${metricDetail} text-pretty`}>Backtested on archived weather forecasts, not observed weather.</dd>
       <dd className="order-4 mt-4">
         <ul className="space-y-2" aria-label="MAPE, model vs baseline">
           {bars.map((b) => (
@@ -255,10 +258,10 @@ export function OntarioGrid() {
           <p className="mt-4">
             <strong className="font-semibold text-ink">
               Why it matters: the weather-aware model cuts On-Peak forecast error by{' '}
-              <span className="tnum font-mono text-[0.95em]">50.8%</span>{' '}
-              (<span className="tnum font-mono text-[0.95em]">3.83%</span> vs{' '}
+              <span className="tnum font-mono text-[0.95em]">35.6%</span>{' '}
+              (<span className="tnum font-mono text-[0.95em]">5.01%</span> vs{' '}
               <span className="tnum font-mono text-[0.95em]">7.78%</span> On-Peak MAPE;{' '}
-              <span className="tnum font-mono text-[0.95em]">753 MW</span> overall RMSE)
+              <span className="tnum whitespace-nowrap font-mono text-[0.95em]">1,060.86 MW</span> overall RMSE)
             </strong>{' '}
             — a tighter hourly picture for Ontario grid reserve and peaker scheduling ahead of extreme weather such as
             the Derecho, cold snaps and heatwaves the anomaly monitor caught.
@@ -296,6 +299,7 @@ export function OntarioGrid() {
             <p className="font-mono text-[0.6875rem] text-muted">PBIP · TMDL semantic model · 28 DAX measures</p>
           </div>
           <DashboardViewer items={gridDashboards} reportLabel="Ontario Grid" idPrefix="ontario-grid" />
+          <p className="mt-4 font-mono text-[0.6875rem] text-muted">Report preview rendered from Gold data</p>
         </div>
 
         <div className="mt-16">
