@@ -183,7 +183,7 @@ export function Flagship() {
             <p className="font-mono text-[0.6875rem] text-muted">PBIP · import semantic model · 13 DAX measures</p>
           </div>
           <DashboardViewer items={dashboards} reportLabel="Northbank 311" idPrefix="northbank" />
-          <p className="mt-4 font-mono text-[0.6875rem] text-muted">Report preview rendered from Gold data</p>
+          <p className="mt-4 font-mono text-[0.6875rem] text-muted">Design preview, not a Power BI Desktop capture</p>
         </div>
 
         <div className="mt-16">

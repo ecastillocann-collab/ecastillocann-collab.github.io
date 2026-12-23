@@ -20,8 +20,8 @@ function SystemCard() {
       aria-label="System card summarizing the Ontario Grid load forecasting pipeline"
     >
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
-        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">System card</span>
-        <span className="min-w-0 truncate font-mono text-[0.6875rem] text-ink">ontario-grid-forecast-pipeline</span>
+        <span className="whitespace-nowrap font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">System card</span>
+        <span className="min-w-0 [overflow-wrap:anywhere] font-mono text-[0.6875rem] text-ink">ontario-grid-forecast-pipeline</span>
       </div>
 
       <div className="px-5 pt-5">
