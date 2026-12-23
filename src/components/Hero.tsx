@@ -50,11 +50,11 @@ function SystemCard() {
         </ol>
       </div>
 
-      <dl className="tnum grid gap-0 px-5 py-4 font-mono text-[0.75rem] leading-6">
+      <dl className="tnum grid gap-0 px-5 py-4 font-mono text-[0.75rem] leading-6 max-[360px]:text-[0.625rem]">
         {cardRows.map(([k, v]) => (
           <div key={k} className="flex items-baseline justify-between gap-4 border-b border-dashed border-line py-1 last:border-b-0">
             <dt className="text-muted">{k}</dt>
-            <dd className="text-right text-ink">{v}</dd>
+            <dd className="whitespace-nowrap text-right text-ink">{v}</dd>
           </div>
         ))}
       </dl>
