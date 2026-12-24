@@ -17,7 +17,7 @@ export const gridDashboards: DashboardView[] = [
     src: './images/01-grid-overview-forecast.png',
     width: 1920,
     height: 1080,
-    alt: 'Ontario Grid Operations Power BI page: latest 14-day peak 20,183 MW, 7-day forecast peak 19,571 MW (−8.9% vs baseline; average 90% band ±1,408 MW), walk-forward model MAPE 4.50% (−31.5% vs baseline; forecast weather, 7-day origin; Naive 6.57%; On-Peak −35.6%), pipeline DQ health 9 / 9 PASS; 14 days of actual hourly demand flowing into the 7-day HistGradientBoosting forecast with a 90% band and 168h baseline; U-shaped demand vs temperature curve; 24-hour load profile by Ontario TOU peak period.',
+    alt: 'Ontario Grid Operations Power BI page, Overview & 7-Day Forecast: latest 14-day peak 20,183 MW (Dec 16, 17:00), 7-day forecast peak 19,571 MW (−1,579 MW, −8.9% vs baseline; 90% band 2,816 MW), walk-forward model MAPE 4.50% (baseline 6.57%, −31.5%; forecast weather, 7-day origin), pipeline DQ health 9 / 9 PASS; 14 days of actual hourly demand flowing into the 7-day HistGradientBoosting forecast with 90% interval bounds and the 168h seasonal naive baseline, actuals to 2026-12-20 and forecast to 2026-12-27; Demand vs. Temperature scatter; 24-hour load profile by Ontario TOU peak period.',
     caption:
       '14 days of actual hourly Ontario demand flowing into the 168-hour weather-aware HistGradientBoosting forecast with a calibrated 90% interval (±1,408 MW on average) — 1,579 MW (8.9%) below the Seasonal Naive baseline on average — plus the 4.50% walk-forward MAPE on forecast weather (−31.5% vs baseline), the U-shaped temperature sensitivity curve and the TOU 24-hour load profile.',
   },
@@ -28,7 +28,7 @@ export const gridDashboards: DashboardView[] = [
     src: './images/02-peak-anomaly-monitor.png',
     width: 1920,
     height: 1080,
-    alt: 'Ontario Grid Peak Anomaly Monitor Power BI page: 1,134 anomaly hours (207 severe, 927 moderate), 516 demand surge hours, 618 demand drop hours, ±2.5σ weather-adjusted threshold; residual z-score timeline 2022–2026 highlighting the May 2022 Ontario Derecho (−6,290 MW, z = −8.13), Jan 2026 Cold Snap (+2,512 MW, z = +4.01) and Jun 2026 Summer Heatwave (+2,684 MW, z = +3.82); ranked table of peak anomaly events.',
+    alt: 'Ontario Grid Operations Power BI page, Peak Anomaly Monitor: 1,134 total anomaly hours (207 severe, 927 moderate, 2.60% of hours), 516 demand surge hours, 618 demand drop hours, detection threshold ±2.5σ; verified grid events strip for the May 2022 Ontario Derecho (−6,290 MW, z = −8.13), Jan 2026 Cold Snap (+2,512 MW, z = +4.01) and Jun 2026 Heatwave (+2,684 MW, z = +3.82); daily column chart of the weather-adjusted residual z-score by day, 2022–2026, with surge and drop columns and dashed ±2.5σ lines; Ranked Peak Anomaly Events table of the top 10 dates.',
     caption:
       'Weather-adjusted residual z-scores with ±2.5σ bands isolate 1,134 anomalous hours (516 surges, 618 drops) across 43,536 observed hours — including the May 2022 Ontario Derecho at −6,290 MW (z = −8.13).',
   },
@@ -39,7 +39,7 @@ export const gridDashboards: DashboardView[] = [
     src: './images/03-model-accuracy-audit.png',
     width: 1920,
     height: 1080,
-    alt: 'Ontario Grid Model Accuracy & Audit Power BI page: HistGradientBoosting MAPE 4.50% (−31.5% vs baseline; WAPE 4.61%, RMSE 1,061 MW) vs Seasonal Naive 168h MAPE 6.57%, On-Peak MAPE reduction −35.6% (5.01% vs 7.78%), 9 / 9 automated DQ controls passing; monthly 2026 walk-forward MAPE comparison on archived forecast weather with a 7-day rolling origin over 8,473 hours, beating the baseline in 11 of 12 months; accuracy breakdown by TOU period and season, including Summer 6.23% vs 9.60% (−35.1%); pipeline data-quality scorecard.',
+    alt: 'Ontario Grid Operations Power BI page, Model Accuracy & Backtest Audit: HistGradientBoosting MAPE 4.50% (WAPE 4.61%, RMSE 1,061 MW) vs Seasonal Naive 168h MAPE 6.57%, On-Peak MAPE improvement −35.6% (5.01% vs baseline 7.78%), automated DQ controls 9 / 9 PASS; monthly walk-forward MAPE, model vs baseline, 2026-01 to 2026-12; MAPE by TOU peak period (On-Peak 5.01% vs 7.78%); MAPE by season (Summer 6.23% vs 9.60%); Pipeline Data-Quality Scorecard.',
     caption:
       '12-month walk-forward audit on archived forecast weather with a 7-day rolling origin, over 8,473 out-of-sample hours: 4.50% MAPE vs 6.57% for the 168-hour Seasonal Naive (−31.5%; −35.6% On-Peak; −35.1% Summer), ahead in 11 of 12 months, with TOU and seasonal breakdowns and the live 9 / 9 PASS data-quality scorecard.',
   },
@@ -186,6 +186,6 @@ export const gridStack = [
   'DuckDB',
   'Parquet',
   'scikit-learn (HistGradientBoosting)',
-  'Power BI (PBIP/TMDL, 28 explicit DAX measures)',
+  'Power BI (PBIP/TMDL, 60 explicit DAX measures)',
   'GitHub Actions daily refresh',
 ] as const
