@@ -12,7 +12,7 @@ export const dashboards: DashboardView[] = [
     src: './images/01-service-operations.png',
     width: 1920,
     height: 1214,
-    alt: 'Northbank 311 Service operations Power BI page, reporting period Apr 2024 – Mar 2026: 15,250 open requests, 3,119 open 30+ days, 20.5% aged share, 145 urgent 30+ days; monthly requests received vs closed; month-end backlog of open and 30+ day requests; teams by requests open for at least 30 days, led by Eastbank / Roads with 1,239; Eastbank / Roads holds 39.7% of the aged backlog.',
+    alt: 'Northbank 311 Service operations Power BI page, reporting period Apr 2024 – Mar 2026: 15,250 open requests, 3,119 open 30+ days, 20.5% aged share, 145 urgent 30+ days; monthly requests received vs closed; month-end backlog of open and 30+ day requests; top 8 teams by requests open for at least 30 days, led by Eastbank / Roads with 1,239; Eastbank / Roads holds 39.7% of the aged backlog.',
     caption:
       'Demand, closures and the age of outstanding work across Apr 2024 – Mar 2026. Eastbank / Roads holds 1,239 requests open 30+ days — 39.7% of the city’s aged backlog.',
   },

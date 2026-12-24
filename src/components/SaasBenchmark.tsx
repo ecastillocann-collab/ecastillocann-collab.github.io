@@ -175,11 +175,11 @@ export function SaasBenchmark() {
 
         <div className="mt-16">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
-            <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">Report preview</h3>
+            <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">Power BI report</h3>
             <p className="font-mono text-[0.6875rem] text-muted">PBIP · TMDL semantic model · 28 DAX measures</p>
           </div>
           <DashboardViewer items={saasDashboards} reportLabel="SaaS Benchmark" idPrefix="saas-benchmark" />
-          <p className="mt-4 font-mono text-[0.6875rem] text-muted">Report preview rendered from Gold data</p>
+          <p className="mt-4 font-mono text-[0.6875rem] text-muted">Exported from Power BI Desktop</p>
         </div>
 
         <div className="mt-16">

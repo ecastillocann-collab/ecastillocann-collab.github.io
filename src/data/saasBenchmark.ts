@@ -17,7 +17,7 @@ export const saasDashboards: DashboardView[] = [
     src: './images/01-executive-rule-of-40.png',
     width: 1920,
     height: 1080,
-    alt: 'Public Software & SaaS Efficiency Benchmark, Executive Rule of 40 page for 2026Q3: peer median Rule of 40 29.84%, Rule of 40 pass rate 30.6% (15 of 49 peers), top efficiency leader PLTR 142.76%, Canadian large-cap benchmark SHOP 46.76% (rank 11 of 49); YoY revenue growth vs GAAP operating margin quadrant with the Rule of 40 boundary, calling out APP 133.72%, ORCL 64.4% (−27.9% FCFM) and MSFT 68.56%; Top 13 Rule of 40 leaders table.',
+    alt: 'Public Software & SaaS Efficiency Benchmark, Executive Rule of 40 page, 2026Q3 Complete, 49 US-GAAP peers: peer median Rule of 40 (OpInc) 29.84%, Rule of 40 pass rate 30.6% (15 / 49 OpInc), top efficiency leader PLTR · 142.76%, Canadian large-cap benchmark SHOP · 46.76% (Rank #11 / 49); scatter of YoY revenue growth vs GAAP operating margin with the Rule of 40 (x + y = 40%) boundary, calling out PLTR 142.8%, APP 133.7%, ORCL 64.4% (−27.9% FCFM) and MSFT 68.6%; Top 13 Rule of 40 Leaders table with PLTR #1, APP #2, MSFT #3, ORCL #4 and SHOP highlighted at #11.',
     caption:
       '2026Q3 cross-section of 49 US-GAAP peers: growth vs GAAP operating margin against the Rule of 40 boundary (x + y = 40%). Leaders PLTR 142.76%, APP 133.72%, MSFT 68.56% and ORCL 64.39%; Canadian benchmark SHOP ranks #11 at 46.76%. Median Rule of 40 is 29.84%; 15 of 49 peers (30.6%) clear the line.',
   },
@@ -28,7 +28,7 @@ export const saasDashboards: DashboardView[] = [
     src: './images/02-rate-regime-macro-shift.png',
     width: 1920,
     height: 1080,
-    alt: 'Rate-Regime Macro Shift page, 2019Q1–2026Q3: median YoY growth shift −13.00 pp (30.36% to 17.36%), median GAAP operating margin shift +8.89 pp (−1.65% to +7.24%), median FCF margin shift +6.10 pp (17.31% to 23.41%), BLS software employment YoY +1.10% (down from +11.84%); quarterly peer median growth, GAAP operating margin and FCF margin overlaid with the FRED 10Y Treasury yield across ZIRP, hiking and Higher-for-Longer bands; regime medians bar chart; US Software Publishers employment YoY line.',
+    alt: 'Public Software & SaaS Efficiency Benchmark, Rate-Regime Macro Shift page, macro cycle 1,386 scored peer-quarters since 2019Q1: median YoY growth shift −13.00 pp (Compression), median GAAP operating margin shift +8.89 pp (Expansion), median FCF margin shift +6.10 pp (Cash Discipline), BLS software employment YoY, Higher-for-Longer median +1.10% (down from +11.84%); quarterly peer median growth, GAAP operating margin and FCF margin overlaid with the FRED 10Y Treasury yield, 2019Q1–2026Q3; SaaS efficiency metrics across Treasury yield regimes (ZIRP, Hiking / Transition, Higher-for-Longer); US Software Publishers employment YoY % (2019–2026).',
     caption:
       '2019Q1–2026Q3 across the ZIRP (<2.0%) → Higher-for-Longer (≥3.5%) shift: median peer YoY growth compressed −13.00 pp (30.36% → 17.36%) while median GAAP operating margin expanded +8.89 pp (−1.65% → +7.24%) and FCF margin rose +6.10 pp (17.31% → 23.41%), as BLS software employment growth cooled from +11.84% to +1.10% YoY.',
   },
@@ -39,9 +39,9 @@ export const saasDashboards: DashboardView[] = [
     src: './images/03-sbc-margin-quality-audit.png',
     width: 1920,
     height: 1080,
-    alt: 'SBC & Margin Quality page, TTM 2025Q4–2026Q3: Cloud & Security median SBC 21.42% of revenue, Hyperscale & Platform 8.88%, peak SBC outlier GTLB 26.29%, dbt & warehouse quality gate 58 / 58 PASS (14 models, 2 SCD2 snapshots, 42 dbt tests, 5/5 freshness, 21/21 pytest); GAAP operating margin vs SBC % drag, ex-SBC operating margin and FCF margin by peer tier; Top 10 highest SBC % of revenue peers led by GTLB, SNOW, ZS, FROG and S.',
+    alt: 'Public Software & SaaS Efficiency Benchmark, SBC & Margin Quality page, TTM 2025Q4–2026Q3 margin quality and governance audit: Cloud & Security SBC drag 21.42% (Highest Tier), Hyperscale & Platform SBC 8.89% (Lowest Dilution), peak SBC outlier GTLB · 26.29%, dbt & warehouse quality gate 58 / 58 PASS (21/21 pytest); GAAP operating margin vs SBC % drag, ex-SBC operating margin and FCF margin by peer tier; Top 10 Highest SBC % of Revenue Peers led by GTLB, SNOW, ZS, FROG and S; Verified Data Contract & FP&A Recommendation panel with bronze, silver and gold lineage and an operational takeaway.',
     caption:
-      'TTM 2025Q4–2026Q3 equity-dilution bridge by peer tier: GAAP operating margin vs SBC % of revenue, ex-SBC operating margin and FCF margin. Cloud & Security carries a 21.42% median SBC drag vs 8.88% for Hyperscale & Platform; GTLB leads the highest-SBC peers at 26.29%. Governance gate: 58 / 58 dbt build PASS, 21/21 pytest.',
+      'TTM 2025Q4–2026Q3 equity-dilution bridge by peer tier: GAAP operating margin vs SBC % of revenue, ex-SBC operating margin and FCF margin. Cloud & Security carries a 21.42% median SBC drag vs 8.89% for Hyperscale & Platform; GTLB leads the highest-SBC peers at 26.29%. Governance gate: 58 / 58 dbt build PASS, 21/21 pytest.',
   },
 ]
 
@@ -83,7 +83,7 @@ export const saasFindings: SaasFinding[] = [
       'Cloud & Security peers spend far more of revenue on stock-based compensation than Hyperscale & Platform, so FCF margin alone masks a ~20% revenue equity-dilution transfer in the SBC-heavy tiers.',
     stats: [
       { value: '21.42%', label: 'median SBC · Cloud & Security' },
-      { value: '8.88%', label: 'median SBC · Hyperscale & Platform' },
+      { value: '8.89%', label: 'median SBC · Hyperscale & Platform' },
       { value: '26.29%', label: 'highest SBC · GTLB, 2026Q3' },
     ],
   },
