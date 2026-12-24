@@ -131,7 +131,7 @@ export function SaasBenchmark() {
             <span className="font-mono text-[0.95em] text-ink">DuckDB</span> and are modelled by{' '}
             <span className="font-mono text-[0.95em] text-ink">dbt Core</span> into a Kimball star schema (14 models, 2
             SCD2 snapshots, 42 dbt tests, 5/5 freshness, 21/21 pytest), published as a{' '}
-            <span className="font-mono text-[0.95em] text-ink">Power BI PBIP/TMDL</span> semantic model with 28 explicit
+            <span className="font-mono text-[0.95em] text-ink">Power BI PBIP/TMDL</span> semantic model with 70 explicit
             DAX measures.
           </p>
           <p className="mt-4">
@@ -176,7 +176,7 @@ export function SaasBenchmark() {
         <div className="mt-16">
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">
             <h3 className="text-lg font-semibold tracking-[-0.01em] text-ink">Power BI report</h3>
-            <p className="font-mono text-[0.6875rem] text-muted">PBIP · TMDL semantic model · 28 DAX measures</p>
+            <p className="font-mono text-[0.6875rem] text-muted">PBIP · TMDL semantic model · 70 DAX measures</p>
           </div>
           <DashboardViewer items={saasDashboards} reportLabel="SaaS Benchmark" idPrefix="saas-benchmark" />
           <p className="mt-4 font-mono text-[0.6875rem] text-muted">Exported from Power BI Desktop</p>

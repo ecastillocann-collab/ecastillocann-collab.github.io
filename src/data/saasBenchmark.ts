@@ -130,7 +130,7 @@ export const saasPipeline = [
   {
     step: '06',
     label: 'Power BI PBIP / TMDL',
-    detail: ['28 explicit DAX measures', '3-page report'],
+    detail: ['70 explicit DAX measures', '3-page report'],
   },
 ] as const
 
@@ -141,6 +141,6 @@ export const saasStack = [
   'Kimball star schema',
   'SCD Type 2 snapshots',
   'Parquet',
-  'Power BI (PBIP/TMDL, 28 explicit DAX measures)',
+  'Power BI (PBIP/TMDL, 70 explicit DAX measures)',
   'GitHub Actions weekly refresh',
 ] as const
