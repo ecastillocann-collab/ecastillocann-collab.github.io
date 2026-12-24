@@ -39,7 +39,7 @@ export const gridDashboards: DashboardView[] = [
     src: './images/03-model-accuracy-audit.png',
     width: 1920,
     height: 1080,
-    alt: 'Ontario Grid Operations Power BI page, Model Accuracy & Backtest Audit: HistGradientBoosting MAPE 4.50% (WAPE 4.61%, RMSE 1,061 MW) vs Seasonal Naive 168h MAPE 6.57%, On-Peak MAPE improvement −35.6% (5.01% vs baseline 7.78%), automated DQ controls 9 / 9 PASS; monthly walk-forward MAPE, model vs baseline, 2026-01 to 2026-12; MAPE by TOU peak period (On-Peak 5.01% vs 7.78%); MAPE by season (Summer 6.23% vs 9.60%); Pipeline Data-Quality Scorecard.',
+    alt: 'Ontario Grid Operations Power BI page, Accuracy & Backtest: HistGradientBoosting MAPE 4.50% (WAPE 4.61%, RMSE 1,061 MW) vs Seasonal Naive 168h MAPE 6.57%, On-Peak MAPE improvement −35.6% (5.01% vs baseline 7.78%), automated DQ controls 9 / 9 PASS; monthly walk-forward MAPE, model vs baseline, 2026-01 to 2026-12; MAPE by TOU peak period (On-Peak 5.01% vs 7.78%); MAPE by season (Summer 6.23% vs 9.60%); Pipeline Data-Quality Scorecard.',
     caption:
       '12-month walk-forward audit on archived forecast weather with a 7-day rolling origin, over 8,473 out-of-sample hours: 4.50% MAPE vs 6.57% for the 168-hour Seasonal Naive (−31.5%; −35.6% On-Peak; −35.1% Summer), ahead in 11 of 12 months, with TOU and seasonal breakdowns and the live 9 / 9 PASS data-quality scorecard.',
   },
