@@ -34,8 +34,8 @@ export const gridDashboards: DashboardView[] = [
   },
   {
     id: 'grid-model-accuracy-audit',
-    tab: '03 Model Accuracy & Audit',
-    title: 'Model Accuracy & Backtest Audit',
+    tab: '03 Accuracy & Backtest',
+    title: 'Accuracy & Backtest',
     src: './images/03-model-accuracy-audit.png',
     width: 1920,
     height: 1080,
