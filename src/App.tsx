@@ -1,3 +1,4 @@
+import { ClientSystems } from './components/ClientSystems'
 import { Contact } from './components/Contact'
 import { Flagship } from './components/Flagship'
 import { Header } from './components/Header'
@@ -24,6 +25,7 @@ export default function App() {
         <Flagship />
         <SaasBenchmark />
         <Projects />
+        <ClientSystems />
         <Impact />
         <Stack />
       </main>

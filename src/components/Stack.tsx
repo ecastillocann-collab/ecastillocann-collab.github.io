@@ -53,7 +53,7 @@ export function Stack() {
   return (
     <section id="stack" aria-labelledby="stack-title" className="border-t border-line bg-card/40 py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="06" label="Stack" id="stack-title" title="Technical stack, by capability." />
+        <SectionHeading number="07" label="Stack" id="stack-title" title="Technical stack, by capability." />
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
           {capabilities.map((c) => (

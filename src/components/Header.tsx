@@ -26,7 +26,7 @@ export function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-4">
         <a href="#top" className="group flex min-w-0 items-baseline gap-3" aria-label={`${site.name} — back to top`}>
           <span className="truncate text-[0.9375rem] font-semibold tracking-[-0.01em] text-ink">{site.name}</span>
-          <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted sm:inline">
+          <span className="hidden font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-muted sm:inline lg:hidden xl:inline">
             {site.role}
           </span>
         </a>
