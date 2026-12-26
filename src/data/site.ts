@@ -11,7 +11,8 @@ export const site = {
 export const navLinks = [
   { href: '#flagship', number: '01', label: 'Flagship' },
   { href: '#projects', number: '04', label: 'Projects' },
-  { href: '#impact', number: '05', label: 'Enterprise Impact' },
-  { href: '#stack', number: '06', label: 'Stack' },
-  { href: '#contact', number: '07', label: 'Contact' },
+  { href: '#client-systems', number: '05', label: 'Client Systems' },
+  { href: '#impact', number: '06', label: 'Enterprise Impact' },
+  { href: '#stack', number: '07', label: 'Stack' },
+  { href: '#contact', number: '08', label: 'Contact' },
 ] as const

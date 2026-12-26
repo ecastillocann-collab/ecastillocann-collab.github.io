@@ -47,7 +47,7 @@ export function Impact() {
   return (
     <section id="impact" aria-labelledby="impact-title" className="border-t border-line py-20 sm:py-28">
       <div className="container-page">
-        <SectionHeading number="05" label="Enterprise Impact" id="impact-title" title="Selected enterprise impact.">
+        <SectionHeading number="06" label="Enterprise Impact" id="impact-title" title="Selected enterprise impact.">
           <p>
             Production analytics and automation inside an Ontario public-sector commission. Work is described at the level of method
             and scale; no internal data is shown.

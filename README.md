@@ -19,9 +19,10 @@ Single-page portfolio for remote Senior BI, Analytics Engineering and Data Engin
 | 02 | Northbank 311 | Case Study 02: metrics, report viewer, staffing decision, architecture |
 | 03 | SaaS Benchmark | Case Study 03: metrics, report viewer, findings, architecture |
 | 04 | Projects | Card grid linking to the three case studies |
-| 05 | Enterprise Impact | OPAAC work, described without internal data |
-| 06 | Stack | Three-column capability matrix |
-| 07 | Contact | Email, copy-email button and GitHub |
+| 05 | Client systems | Two production client systems, Copperline and Handal C Plumbing, described in text with no repository links |
+| 06 | Enterprise Impact | OPAAC work, described without internal data |
+| 07 | Stack | Three-column capability matrix |
+| 08 | Contact | Email, copy-email button and GitHub |
 
 ## Stack
 
@@ -44,6 +45,7 @@ npm run preview    # serve the built dist/ locally
 | `src/data/northbank.ts` | Northbank 311 report pages, metrics, pipeline |
 | `src/data/saasBenchmark.ts` | SaaS Benchmark report pages, metrics, findings, pipeline |
 | `src/data/projects.ts` | Project cards (typed `Project[]`) |
+| `src/data/clientSystems.ts` | Client system panels (typed `ClientSystem[]`) |
 | `src/data/site.ts` | Contact details and navigation links |
 
 Section introductions, Enterprise Impact and Stack copy live in their components under `src/components/`.
