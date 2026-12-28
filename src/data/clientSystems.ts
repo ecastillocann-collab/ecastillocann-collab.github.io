@@ -48,16 +48,35 @@ export const clientSystems: ClientSystem[] = [
           'The is_operator flag is not mass assignable. UserPolicy defines every ability, because Filament allows an ability that has no policy method.',
       },
       {
-        name: 'Word invoice import',
+        name: 'Word import and 2026 reconciliation',
         detail:
-          'Console commands read the historical Word invoices and create issued invoices that keep their original numbers.',
+          'Console commands import 259 historical 2026 Word invoices across 24 customer accounts under their original numbers. Idempotent single-transaction reconciliation scripts then applied 239 verified cheque and e-Transfer payment rows.',
+      },
+      {
+        name: 'Nightly off-site backups',
+        detail:
+          'A nightly pg_dump --format=custom backs up PostgreSQL 18 to a private Cloudflare R2 bucket that keeps the newest 30 backups. A pg_restore drill finished in 153 ms with 0 errors and exact row and balance parity.',
+      },
+      {
+        name: 'Dashboard design system',
+        detail:
+          'The admin dashboard and receivables overview use a custom CSS design-token system and Archivo typography built on top of Filament.',
       },
       {
         name: 'Automated tests',
-        detail: '106 automated tests pass on Postgres 17 in GitHub Actions. CI also runs the suite on SQLite.',
+        detail: '253 automated tests pass on PostgreSQL 18 in GitHub Actions. CI also runs the suite on SQLite.',
       },
     ],
-    stack: ['Laravel 13', 'Filament 5', 'PostgreSQL', 'DomPDF', 'Docker', 'Render', 'GitHub Actions'],
+    stack: [
+      'Laravel 13',
+      'Filament 5',
+      'PostgreSQL',
+      'DomPDF',
+      'Cloudflare R2',
+      'Docker',
+      'Render',
+      'GitHub Actions',
+    ],
     accessLabel: 'Private Client System',
   },
   {
