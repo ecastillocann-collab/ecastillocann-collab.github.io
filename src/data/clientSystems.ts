@@ -64,7 +64,7 @@ export const clientSystems: ClientSystem[] = [
       },
       {
         name: 'Automated tests',
-        detail: '106 automated tests pass on Postgres 17 in GitHub Actions. CI also runs the suite on SQLite.',
+        detail: '253 automated tests pass on PostgreSQL 18 in GitHub Actions. CI also runs the suite on SQLite.',
       },
     ],
     stack: [
