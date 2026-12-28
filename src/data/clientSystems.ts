@@ -50,7 +50,7 @@ export const clientSystems: ClientSystem[] = [
       {
         name: 'Word import and 2026 reconciliation',
         detail:
-          'Console commands import historical Word invoices under their original numbers. One idempotent transaction applied 259 issued 2026 invoices across 24 customer accounts and 239 verified cheque and e-Transfer payment rows.',
+          'Console commands import 259 historical 2026 Word invoices across 24 customer accounts under their original numbers. Idempotent single-transaction reconciliation scripts then applied 239 verified cheque and e-Transfer payment rows.',
       },
       {
         name: 'Nightly off-site backups',
@@ -60,7 +60,7 @@ export const clientSystems: ClientSystem[] = [
       {
         name: 'Dashboard design system',
         detail:
-          'The admin dashboard and receivables overview are rebuilt on custom --cl-* design tokens and Archivo typography.',
+          'The admin dashboard and receivables overview use a custom CSS design-token system and Archivo typography built on top of Filament.',
       },
       {
         name: 'Automated tests',
