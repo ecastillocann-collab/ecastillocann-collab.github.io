@@ -23,49 +23,49 @@ export const clientSystems: ClientSystem[] = [
   {
     id: 'copperline',
     kicker: 'Internal business app',
-    title: 'Copperline: Multi-tenant invoicing and receivables platform',
+    title: 'Copperline: Multi-\u2060tenant invoicing and receivables platform',
     summary:
-      "Built to replace manual Word and PDF invoicing for a Canadian business. One multi-tenant app handles invoices, receivables, supplier costs and HST reporting. Online payments have been tested only in Stripe's sandbox.",
+      'Built for two Canadian trades businesses to replace manual Word and PDF invoicing. A single multi-tenant app handles invoices, receivables, supplier costs and HST reporting.',
     engineering: [
       {
         name: 'Integer-cent ledger and derived status',
         detail:
-          'Every stored amount is a whole number of cents in a BIGINT column. Paid and overdue are computed from payments and dates, not stored as statuses. Recording a payment locks the invoice row.',
+          'Amounts are stored as whole cents in BIGINT columns. Paid and overdue are computed from payments and due dates, not stored as statuses. Recording a payment locks the invoice row.',
+      },
+      {
+        name: 'Invoice import and payment matching',
+        detail:
+          '259 historical invoices for 24 customers were imported under their original numbers. Two reconciliation scripts loaded cheque and e-Transfer payments into the ledger, for 239 payment entries in total. Each script runs in a single transaction and is written to skip payments already recorded.',
       },
       {
         name: 'Tenant isolation and operator access',
         detail:
-          'Business records carry a business_id, and the models refuse links between businesses. Only operators can manage user accounts.',
+          'Business records carry a business_id, and the app refuses to link invoices or payments across businesses. Only operators can manage user accounts.',
       },
       {
         name: 'Invoice links, email and reminders',
         detail:
-          'Each customer link is private and can be turned off. Staff send invoices and overdue reminders by hand through Postmark. Issuing an invoice saves a snapshot of its printed details, so later record edits do not change its PDF.',
+          "Staff can turn off a customer's private invoice link. They send invoices and overdue reminders manually through Postmark. Newly issued invoices save their printed details, so later customer or business changes do not alter the PDF.",
       },
       {
-        name: 'Stripe Connect with Standard accounts',
+        name: 'Online payments with Stripe Connect',
         detail:
-          'Each business owns its Stripe account and receives the money there. The app stores the account ID, never its keys. Checkout supports Canadian pre-authorized debit, with card optional.',
+          "Each business receives online payments in its own Stripe account. Copperline stores the account ID but never the account's API keys. Checkout offers Canadian pre-authorized debit and optional card. Both work end to end in Stripe's sandbox but have not yet taken a live payment.",
       },
       {
-        name: 'Webhook-driven payment records',
+        name: 'Stripe webhooks',
         detail:
-          'Online payments are recorded only from signed webhooks, and a repeated event changes nothing. Bank payments stay pending until they clear or fail. Refunds and disputes correct the invoice balance.',
-      },
-      {
-        name: 'Word invoice import',
-        detail:
-          'One console command parses old Word invoices into a report for review. A second imports them under their original numbers, with one transaction per document.',
+          'Copperline records online payments only from signed webhooks and ignores repeated events. Bank payments remain pending until they clear or fail. A refund or dispute reverses the affected payment amount and raises the balance due.',
       },
       {
         name: 'Nightly off-site backups',
         detail:
-          'A nightly pg_dump --format=custom backs up PostgreSQL to a private Cloudflare R2 bucket that keeps the newest 30 backups.',
+          'A scheduled nightly job backs up PostgreSQL to a private Cloudflare R2 bucket and keeps the newest 30 backups.',
       },
       {
         name: 'Automated tests and a pinned Stripe API',
         detail:
-          '1002 tests pass on PostgreSQL 18 in GitHub Actions, and CI also runs the suite on SQLite. A sandbox run caught a breaking Stripe API change that the mocked tests missed, so the API version is now pinned.',
+          'Over 1,000 tests pass on PostgreSQL 18 in CI. A sandbox test exposed a breaking Stripe API change that the mocked tests missed, so the API version is now pinned.',
       },
     ],
     stack: [
@@ -82,6 +82,7 @@ export const clientSystems: ClientSystem[] = [
     ],
     accessLabel: 'Private Client System',
   },
+
   {
     id: 'handal-c-plumbing',
     kicker: 'Public website and admin panel',
