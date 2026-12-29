@@ -23,54 +23,57 @@ export const clientSystems: ClientSystem[] = [
   {
     id: 'copperline',
     kicker: 'Internal business app',
-    title: 'Copperline: Multi-tenant invoicing and job costing platform',
+    title: 'Copperline: Multi-\u2060tenant invoicing and receivables platform',
     summary:
-      'Built for two Canadian trades businesses to replace manual Word and PDF invoicing and spreadsheet tracking. One multi-tenant app handles invoicing, payments, supplier-bill job costing and HST reporting.',
+      'Built for two Canadian trades businesses to replace manual Word and PDF invoicing. A single multi-tenant app handles invoices, receivables, supplier costs and HST reporting.',
     engineering: [
       {
-        name: 'Integer-cent ledger',
+        name: 'Integer-cent ledger and derived status',
         detail:
-          'Every stored amount is a whole number of cents in a BIGINT column. No money is stored as floating point.',
+          'Amounts are stored as whole cents in BIGINT columns. Paid and overdue are computed from payments and due dates, not stored as statuses. Recording a payment locks the invoice row.',
       },
       {
-        name: 'Derived payment state',
+        name: 'Invoice import and payment matching',
         detail:
-          'Paid and overdue are computed from payments and due dates, not stored as statuses. Recording a payment locks the invoice row with SELECT ... FOR UPDATE.',
+          '259 historical invoices for 24 customers were imported under their original numbers. Two reconciliation scripts loaded cheque and e-Transfer payments into the ledger, for 239 payment entries in total. Each script runs in a single transaction and is written to skip payments already recorded.',
       },
       {
-        name: 'Tenant isolation',
+        name: 'Tenant isolation and operator access',
         detail:
-          "Business tables carry a business_id. Lookups and dashboard widgets filter on the current business, and the PDF route checks that the user belongs to the invoice's business.",
+          'Business records carry a business_id, and the app refuses to link invoices or payments across businesses. Only operators can manage user accounts.',
       },
       {
-        name: 'Operator-only account management',
+        name: 'Invoice links, email and reminders',
         detail:
-          'The is_operator flag is not mass assignable. UserPolicy defines every ability, because Filament allows an ability that has no policy method.',
+          "Staff can turn off a customer's private invoice link. They send invoices and overdue reminders manually through Postmark. Newly issued invoices save their printed details, so later customer or business changes do not alter the PDF.",
       },
       {
-        name: 'Word import and 2026 reconciliation',
+        name: 'Online payments with Stripe Connect',
         detail:
-          'Console commands import 259 historical 2026 Word invoices across 24 customer accounts under their original numbers. Idempotent single-transaction reconciliation scripts then applied 239 verified cheque and e-Transfer payment rows.',
+          "Each business receives online payments in its own Stripe account. Copperline stores the account ID but never the account's API keys. Checkout offers Canadian pre-authorized debit and optional card. Both work end to end in Stripe's sandbox but have not yet taken a live payment.",
+      },
+      {
+        name: 'Stripe webhooks',
+        detail:
+          'Copperline records online payments only from signed webhooks and ignores repeated events. Bank payments remain pending until they clear or fail. A refund or dispute reverses the affected payment amount and raises the balance due.',
       },
       {
         name: 'Nightly off-site backups',
         detail:
-          'A nightly pg_dump --format=custom backs up PostgreSQL 18 to a private Cloudflare R2 bucket that keeps the newest 30 backups. A pg_restore drill finished in 153 ms with 0 errors and exact row and balance parity.',
+          'A scheduled nightly job backs up PostgreSQL to a private Cloudflare R2 bucket and keeps the newest 30 backups.',
       },
       {
-        name: 'Dashboard design system',
+        name: 'Automated tests and a pinned Stripe API',
         detail:
-          'The admin dashboard and receivables overview use a custom CSS design-token system and Archivo typography built on top of Filament.',
-      },
-      {
-        name: 'Automated tests',
-        detail: '253 automated tests pass on PostgreSQL 18 in GitHub Actions. CI also runs the suite on SQLite.',
+          'Over 1,000 tests pass on PostgreSQL 18 in CI. A sandbox test exposed a breaking Stripe API change that the mocked tests missed, so the API version is now pinned.',
       },
     ],
     stack: [
       'Laravel 13',
       'Filament 5',
       'PostgreSQL',
+      'Stripe Connect',
+      'Postmark',
       'DomPDF',
       'Cloudflare R2',
       'Docker',
@@ -79,6 +82,7 @@ export const clientSystems: ClientSystem[] = [
     ],
     accessLabel: 'Private Client System',
   },
+
   {
     id: 'handal-c-plumbing',
     kicker: 'Public website and admin panel',
